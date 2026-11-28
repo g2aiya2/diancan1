@@ -18,6 +18,7 @@ body{margin:0;height:100vh;overflow:hidden;background:#f2f4f7;color:#18202b;
 .seq{margin-left:auto;font-size:13px;color:#5d6675;white-space:nowrap}
 .seq b{font-size:22px;color:#f97316;margin-left:8px;letter-spacing:1px}
 .topright{display:flex;gap:8px;margin-left:14px}
+.mtools{display:none}
 button{font-family:inherit;cursor:pointer;border:none;background:#eef1f5;color:#2a3342;
   padding:9px 14px;border-radius:9px;font-size:14px;transition:.15s;white-space:nowrap}
 button:hover{filter:brightness(.96)}
@@ -139,6 +140,14 @@ button:hover{filter:brightness(.96)}
   .seq{font-size:12px}
   .seq b{font-size:19px}
   #btnRepeat,#btnSerial,#btnPrint,#btnSet{display:none}
+  .mtools{display:flex;align-items:center;gap:8px;padding:8px 12px 6px;background:#fff;
+    border-bottom:none;overflow-x:auto;scrollbar-width:none;flex:0 0 auto;order:-2}
+  .mtools::-webkit-scrollbar{display:none}
+  .mtools .mode{margin-left:0;flex:0 0 auto;padding:4px;border-radius:11px}
+  .mtools .mode button{padding:11px 24px;font-size:16px;border-radius:9px}
+  .mtools .tbtn{flex:0 0 auto;padding:11px 13px;font-size:14px;border:1px solid #e2e6ec;
+    background:#fff;border-radius:10px;color:#3d454f;white-space:nowrap}
+  .topbar{order:-1}
   .main{flex-direction:column}
   .cats{padding:10px 12px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .cats::-webkit-scrollbar{display:none}
@@ -187,6 +196,14 @@ button:hover{filter:brightness(.96)}
       <button class="primary" id="btnPrint">出单打印</button>
       <button class="ghost" id="btnSet">设置</button>
     </div>
+  </div>
+  <div class="mtools" id="mtools">
+    <div class="mode" id="mode2">
+      <button data-mode="堂食" class="on">堂食</button>
+      <button data-mode="打包">打包</button>
+    </div>
+    <button class="tbtn" id="tRepeat">重打</button>
+    <button class="tbtn" id="tSet">设置</button>
   </div>
 
   <div class="main">
@@ -978,14 +995,16 @@ $('#btnResetSeq').onclick=()=>{ state.counter=1; save(); renderCart(); toast('�
 $('#btnSerialPrint').onclick=async()=>{ if(!port) await connectSerial(); if(port) await serialPrint().catch(e=>toast('打印失败：'+(e.message||e))); };
 $('#btnClear').onclick=()=>{ state.cart=[]; save(); renderCart(); toast('已清空本单'); };
 
-/* 堂食/打包 */
-document.querySelectorAll('#mode button').forEach(b=>{
+/* 堂食/打包（顶栏和抽屉两处同步） */
+document.querySelectorAll('[data-mode]').forEach(b=>{
   b.onclick=()=>{
     state.mode=b.dataset.mode;
-    document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===state.mode));
     save();
   };
 });
+$('#tRepeat').onclick=repeatLast;
+$('#tSet').onclick=openSettings;
 $('#tableNo').oninput=e=>{ state.table=e.target.value.trim(); save(); };
 $('#orderNote').oninput=e=>{ state.note=e.target.value.trim(); save(); };
 
@@ -999,7 +1018,7 @@ function toast(msg){
 /* 启动 */
 load();
 applyPageSize();
-document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===state.mode));
+document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===state.mode));
 renderCats(); renderItems(); renderCart();
 </script>
 </body>
