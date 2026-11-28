@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 橙色底 -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M14,0 L94,0 C101.7,0 108,6.3 108,14 L108,94 C108,101.7 101.7,108 94,108 L14,108 C6.3,108 0,101.7 0,94 L0,14 C0,6.3 6.3,0 14,0 Z" />
+
+    <!-- 米饭 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,56 C34,38 74,38 74,56 Z" />
+
+    <!-- 碗 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,58 L88,58 C88,78 73,92 54,92 C35,92 20,78 20,58 Z" />
+
+    <!-- 筷子 -->
+    <path
+        android:fillColor="#FFE0C2"
+        android:pathData="M76,30 L84,32 L76,52 L72,51 Z" />
+</vector>
